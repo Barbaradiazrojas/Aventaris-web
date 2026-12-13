@@ -4,117 +4,21 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Aventaris | Transporte de pasajeros, turismo y carga en Chile</title>
-<link href="assets/logos/aventaris-icono.png" rel="icon" type="image/png"/>
-<link href="assets/logos/aventaris-icono.png" rel="apple-touch-icon"/>
+<link href="assets/logos/aventaris-icono-180.png" rel="icon" sizes="180x180" type="image/png"/>
+<link href="assets/logos/aventaris-icono-180.png" rel="apple-touch-icon"/>
 <meta content="Aventaris: transporte de pasajeros, servicios de turismo, transporte de carga y asesoría en licitaciones de transporte en todo Chile." name="description"/>
+
+<link rel="preload" as="image" href="assets/images/Servicio1.webp" fetchpriority="high"/>
 
 <!-- Google Fonts: Plus Jakarta Sans & Inter -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
 
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL,GRAD,opsz,wght@0..1,-50..200,20..48,100..700&amp;icon_names=call,chat,arrow_downward,chevron_left,chevron_right,route,schedule,security,map,airport_shuttle,check_circle,arrow_forward,landscape,local_shipping,gavel,swap_horiz,travel_explore,support_agent,timer,person,phone_iphone,category,trip_origin,location_on,send,lock,mail&amp;display=swap" rel="stylesheet"/>
 
-<!-- Tailwind CSS v3 via CDN -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        "colors": {
-          "surface-container-low": "#eff4ff",
-          "tertiary-container": "#411800",
-          "surface-dim": "#cbdbf5",
-          "surface-container": "#e5eeff",
-          "inverse-primary": "#b4c7ef",
-          "on-tertiary": "#ffffff",
-          "outline": "#75777f",
-          "outline-variant": "#c5c6cf",
-          "error-container": "#ffdad6",
-          "primary-fixed": "#d7e3ff",
-          "surface-variant": "#d3e4fe",
-          "tertiary-fixed-dim": "#ffb690",
-          "surface-bright": "#f8f9ff",
-          "inverse-surface": "#213145",
-          "on-tertiary-container": "#e56500",
-          "inverse-on-surface": "#eaf1ff",
-          "primary-container": "#0f2444",
-          "on-error-container": "#93000a",
-          "background": "#f8f9ff",
-          "error": "#ba1a1a",
-          "tertiary-fixed": "#ffdbca",
-          "on-secondary": "#ffffff",
-          "surface": "#f8f9ff",
-          "on-primary-fixed": "#041b3b",
-          "surface-tint": "#4c5f82",
-          "surface-container-lowest": "#ffffff",
-          "on-tertiary-fixed-variant": "#783200",
-          "on-primary": "#ffffff",
-          "secondary-container": "#316bf3",
-          "on-background": "#0b1c30",
-          "on-tertiary-fixed": "#341100",
-          "on-secondary-fixed-variant": "#003ea8",
-          "on-secondary-container": "#fefcff",
-          "secondary": "#0051d5",
-          "on-primary-container": "#798cb1",
-          "on-surface": "#0b1c30",
-          "on-error": "#ffffff",
-          "primary": "#000e27",
-          "secondary-fixed": "#dbe1ff",
-          "surface-container-highest": "#d3e4fe",
-          "on-secondary-fixed": "#00174b",
-          "secondary-fixed-dim": "#b4c5ff",
-          "on-surface-variant": "#44474e",
-          "tertiary": "#200800",
-          "surface-container-high": "#dce9ff",
-          "on-primary-fixed-variant": "#344769",
-          "primary-fixed-dim": "#b4c7ef"
-        },
-        "borderRadius": {
-          "DEFAULT": "0.125rem",
-          "lg": "0.25rem",
-          "xl": "0.5rem",
-          "full": "0.75rem"
-        },
-        "fontFamily": {
-          "display": ["Plus Jakarta Sans", "sans-serif"],
-          "display-mobile": ["Plus Jakarta Sans", "sans-serif"],
-          "headline-xl": ["Plus Jakarta Sans", "sans-serif"],
-          "headline-xl-mobile": ["Plus Jakarta Sans", "sans-serif"],
-          "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
-          "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
-          "headline-md": ["Plus Jakarta Sans", "sans-serif"],
-          "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
-          "body-lg": ["Inter", "sans-serif"],
-          "body-md": ["Inter", "sans-serif"],
-          "body-sm": ["Inter", "sans-serif"],
-          "label-md": ["Inter", "sans-serif"],
-          "label-sm": ["Inter", "sans-serif"]
-        },
-        "fontSize": {
-          "display": ["3.5rem", { "lineHeight": "1.15", "fontWeight": "800" }],
-          "display-mobile": ["2.25rem", { "lineHeight": "1.2", "fontWeight": "800" }],
-          "headline-xl": ["2.5rem", { "lineHeight": "1.2", "fontWeight": "700" }],
-          "headline-xl-mobile": ["1.875rem", { "lineHeight": "1.25", "fontWeight": "700" }],
-          "headline-lg": ["2rem", { "lineHeight": "1.3", "fontWeight": "700" }],
-          "headline-lg-mobile": ["1.5rem", { "lineHeight": "1.3", "fontWeight": "700" }],
-          "headline-md": ["1.375rem", { "lineHeight": "1.4", "fontWeight": "600" }],
-          "headline-sm": ["1.125rem", { "lineHeight": "1.45", "fontWeight": "600" }],
-          "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }],
-          "body-md": ["1rem", { "lineHeight": "1.55", "fontWeight": "400" }],
-          "body-sm": ["0.875rem", { "lineHeight": "1.5", "fontWeight": "400" }],
-          "label-md": ["0.875rem", { "lineHeight": "1", "fontWeight": "600" }],
-          "label-sm": ["0.75rem", { "lineHeight": "1", "fontWeight": "600" }]
-        }
-      }
-    }
-  }
-</script>
-
-<!-- Estilos propios -->
-<link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/tailwind.css" rel="stylesheet"/>
+<link href="assets/css/style.css?v=2" rel="stylesheet"/>
 </head>
 
 <body class="bg-background text-on-surface antialiased selection:bg-secondary-fixed selection:text-primary">
@@ -126,7 +30,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
     <!-- Logo -->
     <a aria-label="Aventaris, ir al inicio" class="flex items-center active:scale-[0.98] transition-transform duration-100" href="#">
-      <img alt="Aventaris" class="h-14 w-auto object-contain sm:h-16" src="assets/logos/aventaris-logo.png"/>
+      <img alt="Aventaris" class="h-14 w-auto object-contain sm:h-16" decoding="async" height="174" src="assets/logos/aventaris-logo.webp" width="320"/>
     </a>
 
     <!-- Desktop Navigation Links -->
@@ -194,8 +98,8 @@
 
           <!-- Main Hero Image Frame -->
           <div class="relative rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container-lowest shadow-2xl" id="hero-carousel" role="region" aria-label="Fotos de vehículos Aventaris" aria-roledescription="carrusel">
-            <img alt="Furgón de pasajeros junto a una escultura en un paisaje desértico chileno" aria-hidden="false" aria-roledescription="diapositiva" class="w-full h-[380px] sm:h-[440px] lg:h-[480px] object-cover object-center opacity-100 transition-opacity duration-700" data-hero-slide src="assets/images/Servicio1.jpeg"/>
-            <img alt="Furgón de pasajeros en una ruta cordillerana nevada" aria-hidden="true" aria-roledescription="diapositiva" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700" data-hero-slide src="assets/images/Servicio2.jpeg"/>
+            <img alt="Furgón de pasajeros junto a una escultura en un paisaje desértico chileno" aria-hidden="false" aria-roledescription="diapositiva" class="w-full h-[380px] sm:h-[440px] lg:h-[480px] object-cover object-center opacity-100 transition-opacity duration-700" data-hero-slide decoding="async" fetchpriority="high" height="1050" src="assets/images/Servicio1.webp" width="1400"/>
+            <img alt="Furgón de pasajeros en una ruta cordillerana nevada" aria-hidden="true" aria-roledescription="diapositiva" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700" data-hero-slide decoding="async" height="606" loading="lazy" src="assets/images/Servicio2.webp" width="874"/>
 
             <div class="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2">
               <button aria-label="Mostrar foto anterior" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/75 text-white shadow-lg transition hover:bg-primary focus:outline-none focus:ring-2 focus:ring-white" data-hero-previous type="button">
@@ -457,11 +361,11 @@
           <p class="font-label-sm text-label-sm text-on-primary-container tracking-wider">LICITACIONES PÚBLICAS</p>
           <div class="flex flex-wrap items-stretch gap-3">
             <div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-3 rounded-lg">
-              <img alt="Mercado Público - ChileCompra" class="h-9 w-auto" src="assets/logos/logo-chilecompra-original.png"/>
+              <img alt="Mercado Público - ChileCompra" class="h-9 w-auto" decoding="async" height="66" loading="lazy" src="assets/logos/logo-chilecompra.webp" width="300"/>
               <span class="font-label-sm text-label-sm text-primary leading-tight">Licitaciones en<br/>Mercado Público</span>
             </div>
             <div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-3 rounded-lg">
-              <img alt="Sello Empresa Mujer" class="h-9 w-auto" src="assets/logos/ic_sello-mujer.png"/>
+              <img alt="Sello Empresa Mujer" class="h-9 w-auto" decoding="async" height="128" loading="lazy" src="assets/logos/ic_sello-mujer.webp" width="128"/>
               <span class="font-label-sm text-label-sm text-primary leading-tight">Empresa con<br/>Sello Mujer</span>
             </div>
           </div>
@@ -680,13 +584,13 @@
       <!-- Logo and Brand Column -->
       <div class="lg:col-span-5 space-y-5">
         <a aria-label="Aventaris, ir al inicio" class="inline-flex" href="#">
-          <img alt="Aventaris" class="h-20 w-auto object-contain brightness-0 invert" src="assets/logos/aventaris-logo-footer.png"/>
+          <img alt="Aventaris" class="h-20 w-auto object-contain brightness-0 invert" decoding="async" height="174" loading="lazy" src="assets/logos/aventaris-logo-footer.webp" width="320"/>
         </a>
         <p class="font-body-sm text-body-sm text-on-primary-container dark:text-surface-variant max-w-sm">
           Transporte de pasajeros, servicios de turismo y transporte de carga en todo Chile. Además, asesoramos licitaciones de transporte de pasajeros y carga.
         </p>
         <div class="inline-flex items-center gap-3 bg-surface-container-lowest pl-2 pr-4 py-2 rounded-lg">
-          <img alt="Sello Empresa Mujer" class="h-12 w-auto" src="assets/logos/ic_sello-mujer.png"/>
+          <img alt="Sello Empresa Mujer" class="h-12 w-auto" decoding="async" height="128" loading="lazy" src="assets/logos/ic_sello-mujer.webp" width="128"/>
           <span class="font-label-sm text-label-sm text-primary leading-tight">Empresa con<br/>Sello Mujer</span>
         </div>
       </div>

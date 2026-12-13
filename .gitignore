@@ -1,4 +1,5 @@
 .vscode/sftp.json
 vendor/
+node_modules/
 quote-mailer-deploy.zip
 aventaris-mail-config.php
