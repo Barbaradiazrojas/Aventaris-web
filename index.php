@@ -9,11 +9,14 @@
 
 declare(strict_types=1);
 
+use PHPMailer\PHPMailer\Exception as PHPMailerException;
+use PHPMailer\PHPMailer\PHPMailer;
+
 // ===================== CONFIGURACIÓN =====================
 const DESTINATARIO = 'contacto@aventaris.cl';       // casilla que recibe las cotizaciones
-const REMITENTE    = 'no-reply@aventaris.cl';       // debe existir en el mismo dominio del hosting
 const ASUNTO       = 'Nueva solicitud de cotización - Sitio web Aventaris';
 const ESPERA_SEG   = 30;                      // tiempo mínimo entre envíos por visitante
+const SMTP_PORT    = 587;
 // =========================================================
 
 date_default_timezone_set('America/Santiago');
@@ -39,17 +42,41 @@ function responder(bool $ok, string $mensaje, int $codigo = 200): void
 /** Limpia un campo de una línea (sin saltos para evitar inyección de cabeceras). */
 function campo(string $clave, int $max): string
 {
-    $valor = trim((string) ($_POST[$clave] ?? ''));
+    $entrada = $_POST[$clave] ?? '';
+    $valor = is_string($entrada) ? trim($entrada) : '';
     $valor = preg_replace('/[\r\n\t]+/', ' ', $valor) ?? '';
-    return mb_substr($valor, 0, $max);
+    return limitar_texto($valor, $max);
 }
 
 /** Limpia un campo de texto largo (permite saltos de línea). */
 function campo_largo(string $clave, int $max): string
 {
-    $valor = trim((string) ($_POST[$clave] ?? ''));
-    $valor = str_replace("\r\n", "\n", $valor);
-    return mb_substr($valor, 0, $max);
+    $entrada = $_POST[$clave] ?? '';
+    $valor = is_string($entrada) ? trim($entrada) : '';
+    $valor = str_replace(["\r\n", "\r"], "\n", $valor);
+    return limitar_texto($valor, $max);
+}
+
+function limitar_texto(string $valor, int $max): string
+{
+    if (function_exists('mb_substr')) {
+        return mb_substr($valor, 0, $max);
+    }
+
+    $caracteres = preg_split('//u', $valor, -1, PREG_SPLIT_NO_EMPTY);
+    return $caracteres === false
+        ? substr($valor, 0, $max)
+        : implode('', array_slice($caracteres, 0, $max));
+}
+
+function longitud_texto(string $valor): int
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($valor);
+    }
+
+    $longitud = preg_match_all('/./us', $valor);
+    return $longitud === false ? strlen($valor) : $longitud;
 }
 
 // --- Solo se aceptan envíos POST; si alguien abre index.php, vuelve a la landing ---
@@ -86,15 +113,52 @@ const SERVICIOS = [
 
 // --- Validación ---
 $errores = [];
-if (mb_strlen($nombre) < 2)                              $errores[] = 'nombre';
-if (!preg_match('/^[0-9+\s().-]{8,20}$/', $telefono))    $errores[] = 'teléfono';
-if (mb_strlen($origen) < 3)                              $errores[] = 'origen';
+if (longitud_texto($nombre) < 2)                         $errores[] = 'nombre';
+$digitosTelefono = preg_replace('/\D/', '', $telefono) ?? '';
+if (
+    !preg_match('/^[0-9+\s().-]{8,20}$/', $telefono)
+    || strlen($digitosTelefono) < 8
+    || strlen($digitosTelefono) > 15
+)                                                       $errores[] = 'teléfono';
+if (longitud_texto($origen) < 3)                         $errores[] = 'origen';
 if (!in_array($servicio, SERVICIOS, true))               $errores[] = 'tipo de servicio';
-if (mb_strlen($descripcion) < 3)                         $errores[] = 'detalle de la solicitud';
+if (longitud_texto($descripcion) < 3)                    $errores[] = 'detalle de la solicitud';
 
 if ($errores) {
     responder(false, 'Revisa estos campos: ' . implode(', ', $errores) . '.', 422);
 }
+
+$configuracionPrivada = dirname(__DIR__) . '/aventaris-mail-config.php';
+if (!is_file($configuracionPrivada)) {
+    error_log('No se encontró la configuración SMTP privada fuera de public_html.');
+    responder(false, 'El envío de cotizaciones no está disponible en este momento. Escríbenos por WhatsApp o llámanos al +56 9 7900 8964.', 500);
+}
+
+$configuracion = require $configuracionPrivada;
+if (
+    !is_array($configuracion)
+    || !isset($configuracion['username'], $configuracion['password'])
+    || !is_string($configuracion['username'])
+    || !is_string($configuracion['password'])
+    || trim($configuracion['username']) === ''
+    || $configuracion['password'] === ''
+) {
+    error_log('La configuración SMTP privada de Zoho no contiene credenciales válidas.');
+    responder(false, 'El envío de cotizaciones no está disponible en este momento. Escríbenos por WhatsApp o llámanos al +56 9 7900 8964.', 500);
+}
+$smtpUsuario = trim($configuracion['username']);
+$smtpClave = $configuracion['password'];
+$smtpHost = isset($configuracion['host']) && is_string($configuracion['host']) && trim($configuracion['host']) !== ''
+    ? trim($configuracion['host'])
+    : 'smtp.zoho.com';
+
+$autoload = __DIR__ . '/vendor/autoload.php';
+if (!is_file($autoload)) {
+    error_log('No se encontró vendor/autoload.php; instala las dependencias de Composer.');
+    responder(false, 'El envío de cotizaciones no está disponible en este momento. Escríbenos por WhatsApp o llámanos al +56 9 7900 8964.', 500);
+}
+
+require_once $autoload;
 
 // --- Armado del correo ---
 $cuerpo = "Nueva solicitud de cotización desde el sitio web\n"
@@ -109,21 +173,26 @@ $cuerpo = "Nueva solicitud de cotización desde el sitio web\n"
         . 'Fecha: ' . date('d-m-Y H:i') . "\n"
         . 'IP:    ' . ($_SERVER['REMOTE_ADDR'] ?? 'desconocida') . "\n";
 
-$cabeceras = implode("\r\n", [
-    'From: Aventaris Web <' . REMITENTE . '>',
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-    'X-Mailer: PHP/' . phpversion(),
-]);
+try {
+    $mail = new PHPMailer(true);
+    $mail->isSMTP();
+    $mail->Host       = $smtpHost;
+    $mail->SMTPAuth   = true;
+    $mail->Username   = $smtpUsuario;
+    $mail->Password   = $smtpClave;
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port       = SMTP_PORT;
+    $mail->CharSet    = 'UTF-8';
+    $mail->setFrom($smtpUsuario, 'Aventaris Web');
+    $mail->addAddress(DESTINATARIO);
+    $mail->Subject = ASUNTO;
+    $mail->Body    = $cuerpo;
+    $mail->isHTML(false);
+    $mail->send();
 
-$asunto = '=?UTF-8?B?' . base64_encode(ASUNTO) . '?=';
-
-$enviado = mail(DESTINATARIO, $asunto, $cuerpo, $cabeceras, '-f' . REMITENTE);
-
-if ($enviado) {
     $_SESSION['ultimo_envio'] = time();
     responder(true, '¡Solicitud enviada con éxito! El equipo de Aventaris se comunicará contigo en breve.');
+} catch (PHPMailerException $error) {
+    error_log('No se pudo enviar la cotización por SMTP de Zoho: ' . $error->getMessage());
+    responder(false, 'No pudimos enviar tu solicitud. Escríbenos por WhatsApp o llámanos al +56 9 7900 8964.', 500);
 }
-
-responder(false, 'No pudimos enviar tu solicitud. Escríbenos por WhatsApp o llámanos al +56 9 7900 8964.', 500);

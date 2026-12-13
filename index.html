@@ -114,7 +114,7 @@
 </script>
 
 <!-- Estilos propios -->
-<link href="style.css" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
 </head>
 
 <body class="bg-background text-on-surface antialiased selection:bg-secondary-fixed selection:text-primary">
@@ -193,8 +193,18 @@
           <div class="absolute -inset-2 bg-gradient-to-tr from-secondary/15 via-primary-container/10 to-surface-container rounded-2xl transform rotate-1"></div>
 
           <!-- Main Hero Image Frame -->
-          <div class="relative rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container-lowest shadow-2xl">
-            <img alt="Vehículo de Aventaris en ruta por Chile" class="w-full h-[380px] sm:h-[440px] lg:h-[480px] object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlnioUDvNiZn9byEqAVYisp-W5nWwug9mGIhjOACIuaw1Q14GEfoybbph5XsM2an80HiBlF29pYaTytiojKssTnbXs0OCy1osFM8RgyhBFTIYn8is1MdAUFNLdQr4NTegHGtXsmb96oKIbgX3Y7z3mCGbR8irRtNBeCmDQLrANg5XGmrN3UBvNzNuTFLMB3xvd5fK8M7rNAuHVW_p3V9xQmqB--59R-_vZw_gp4QxJNjMDM1yPtX3-"/>
+          <div class="relative rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container-lowest shadow-2xl" id="hero-carousel" role="region" aria-label="Fotos de vehículos Aventaris" aria-roledescription="carrusel">
+            <img alt="Furgón de pasajeros junto a una escultura en un paisaje desértico chileno" aria-hidden="false" aria-roledescription="diapositiva" class="w-full h-[380px] sm:h-[440px] lg:h-[480px] object-cover object-center opacity-100 transition-opacity duration-700" data-hero-slide src="assets/images/Servicio1.jpeg"/>
+            <img alt="Furgón de pasajeros en una ruta cordillerana nevada" aria-hidden="true" aria-roledescription="diapositiva" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700" data-hero-slide src="assets/images/Servicio2.jpeg"/>
+
+            <div class="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2">
+              <button aria-label="Mostrar foto anterior" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/75 text-white shadow-lg transition hover:bg-primary focus:outline-none focus:ring-2 focus:ring-white" data-hero-previous type="button">
+                <span aria-hidden="true" class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button aria-label="Mostrar foto siguiente" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/75 text-white shadow-lg transition hover:bg-primary focus:outline-none focus:ring-2 focus:ring-white" data-hero-next type="button">
+                <span aria-hidden="true" class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
 
             <!-- Gradient Overlay for Contrast -->
             <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent pointer-events-none"></div>
@@ -580,7 +590,7 @@
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
                 <span class="material-symbols-outlined text-xl">person</span>
               </span>
-              <input autocomplete="name" class="w-full pl-11 pr-4 py-3.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="name" maxlength="100" name="nombre" placeholder="Ej: Roberto Muñoz" required="" type="text"/>
+              <input autocomplete="name" class="w-full pl-11 pr-4 py-3.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="name" maxlength="100" minlength="2" name="nombre" placeholder="Ej: Roberto Muñoz" required="" type="text"/>
             </div>
           </div>
           <!-- Teléfono / WhatsApp -->
@@ -590,7 +600,7 @@
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
                 <span class="material-symbols-outlined text-xl">phone_iphone</span>
               </span>
-              <input autocomplete="tel" class="w-full pl-11 pr-4 py-3.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="phone" maxlength="20" name="telefono" placeholder="+56 9 1234 5678" required="" type="tel"/>
+              <input autocomplete="tel" class="w-full pl-11 pr-4 py-3.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="phone" maxlength="20" name="telefono" pattern="[0-9+().\s-]{8,20}" placeholder="+56 9 1234 5678" required="" title="Ingresa un teléfono con entre 8 y 15 dígitos." type="tel"/>
             </div>
           </div>
         </div>
@@ -620,7 +630,7 @@
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#F97316]">
                 <span class="material-symbols-outlined text-xl">trip_origin</span>
               </span>
-              <input class="w-full pl-11 pr-4 py-3.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="origin" maxlength="200" name="origen" placeholder="Ej: Viña del Mar" required="" type="text"/>
+              <input class="w-full pl-11 pr-4 py-3.5 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="origin" maxlength="200" minlength="3" name="origen" placeholder="Ej: Viña del Mar" required="" type="text"/>
             </div>
           </div>
           <!-- Destino -->
@@ -638,7 +648,7 @@
         <!-- Detalle -->
         <div class="space-y-2">
           <label class="block font-label-md text-label-md text-on-surface" for="description">Cuéntanos qué necesitas</label>
-          <textarea class="w-full p-4 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="description" maxlength="2000" name="descripcion" placeholder="Ej: traslado de 15 colaboradores, turnos de 08:00 y 18:00, de lunes a viernes..." required="" rows="3"></textarea>
+          <textarea class="w-full p-4 bg-surface-container-lowest border border-[#CBD5E1] rounded-lg text-primary placeholder:text-outline focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 transition-all font-body-md text-body-md" id="description" maxlength="2000" minlength="3" name="descripcion" placeholder="Ej: traslado de 15 colaboradores, turnos de 08:00 y 18:00, de lunes a viernes..." required="" rows="3"></textarea>
         </div>
 
         <!-- Mensaje de resultado del envío -->
@@ -759,6 +769,9 @@
     const form = document.getElementById('quote-form');
     const statusBox = document.getElementById('form-status');
     const serviceSelect = document.getElementById('service');
+    const phoneInput = document.getElementById('phone');
+    const heroCarousel = document.getElementById('hero-carousel');
+    const heroSlides = Array.from(heroCarousel.querySelectorAll('[data-hero-slide]'));
     const button = form.querySelector('button[type="submit"]');
     const buttonLabel = button.querySelector('[data-label]');
     const originalLabel = buttonLabel.textContent;
@@ -766,11 +779,65 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    let activeHeroSlide = 0;
+    let heroCarouselTimer;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function showHeroSlide(index) {
+      activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach(function (slide, slideIndex) {
+        const isActive = slideIndex === activeHeroSlide;
+        slide.classList.toggle('opacity-100', isActive);
+        slide.classList.toggle('opacity-0', !isActive);
+        slide.setAttribute('aria-hidden', String(!isActive));
+      });
+    }
+
+    function stopHeroCarousel() {
+      window.clearInterval(heroCarouselTimer);
+    }
+
+    function startHeroCarousel() {
+      stopHeroCarousel();
+      if (!reducedMotion.matches && !document.hidden) {
+        heroCarouselTimer = window.setInterval(function () {
+          showHeroSlide(activeHeroSlide + 1);
+        }, 6000);
+      }
+    }
+
+    heroCarousel.querySelector('[data-hero-previous]').addEventListener('click', function () {
+      showHeroSlide(activeHeroSlide - 1);
+      startHeroCarousel();
+    });
+    heroCarousel.querySelector('[data-hero-next]').addEventListener('click', function () {
+      showHeroSlide(activeHeroSlide + 1);
+      startHeroCarousel();
+    });
+    heroCarousel.addEventListener('mouseenter', stopHeroCarousel);
+    heroCarousel.addEventListener('mouseleave', startHeroCarousel);
+    heroCarousel.addEventListener('focusin', stopHeroCarousel);
+    heroCarousel.addEventListener('focusout', function (event) {
+      if (!heroCarousel.contains(event.relatedTarget)) startHeroCarousel();
+    });
+    document.addEventListener('visibilitychange', startHeroCarousel);
+    reducedMotion.addEventListener('change', startHeroCarousel);
+    startHeroCarousel();
+
     // Los botones "Cotizar este servicio" dejan preseleccionado el servicio en el formulario
     document.querySelectorAll('[data-servicio]').forEach(function (link) {
       link.addEventListener('click', function () {
         serviceSelect.value = link.dataset.servicio;
       });
+    });
+
+    phoneInput.addEventListener('input', function () {
+      const digitCount = phoneInput.value.replace(/\D/g, '').length;
+      phoneInput.setCustomValidity(
+        digitCount < 8 || digitCount > 15
+          ? 'Ingresa un teléfono con entre 8 y 15 dígitos.'
+          : ''
+      );
     });
 
     function showStatus(ok, message) {
@@ -792,9 +859,13 @@
           headers: { 'X-Requested-With': 'XMLHttpRequest' }
         });
         const data = await response.json();
+        if (typeof data.ok !== 'boolean' || typeof data.mensaje !== 'string') {
+          throw new Error('Respuesta inesperada del servidor.');
+        }
         showStatus(data.ok, data.mensaje);
         if (data.ok) form.reset();
       } catch (error) {
+        console.error('No se pudo completar el envío de la cotización:', error);
         showStatus(false, fallbackMsg);
       } finally {
         button.disabled = false;
@@ -808,6 +879,9 @@
       showStatus(true, '¡Solicitud enviada con éxito! El equipo de Aventaris se comunicará contigo en breve.');
     } else if (estado === 'error') {
       showStatus(false, 'Hubo un problema con el envío. Revisa los datos o escríbenos por WhatsApp.');
+    }
+    if (estado) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
   })();
 </script>
