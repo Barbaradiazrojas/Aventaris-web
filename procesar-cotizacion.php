@@ -13,7 +13,11 @@ use PHPMailer\PHPMailer\Exception as PHPMailerException;
 use PHPMailer\PHPMailer\PHPMailer;
 
 // ===================== CONFIGURACIÓN =====================
-const DESTINATARIO = 'contacto@aventaris.cl';       // casilla que recibe las cotizaciones
+const DESTINATARIOS = [
+    'fmonje@aventaris.cl',
+    'BCASTRO@AVENTARIS.CL',
+    'contacto@aventaris.cl',
+];
 const ASUNTO       = 'Nueva solicitud de cotización - Sitio web Aventaris';
 const ESPERA_SEG   = 30;                      // tiempo mínimo entre envíos por visitante
 const SMTP_PORT    = 587;
@@ -79,7 +83,7 @@ function longitud_texto(string $valor): int
     return $longitud === false ? strlen($valor) : $longitud;
 }
 
-// --- Solo se aceptan envíos POST; si alguien abre index.php, vuelve a la landing ---
+// --- Solo se aceptan envíos POST; una visita directa vuelve a la landing ---
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.html', true, 302);
     exit;
@@ -184,7 +188,9 @@ try {
     $mail->Port       = SMTP_PORT;
     $mail->CharSet    = 'UTF-8';
     $mail->setFrom($smtpUsuario, 'Aventaris Web');
-    $mail->addAddress(DESTINATARIO);
+    foreach (DESTINATARIOS as $destinatario) {
+        $mail->addAddress($destinatario);
+    }
     $mail->Subject = ASUNTO;
     $mail->Body    = $cuerpo;
     $mail->isHTML(false);
